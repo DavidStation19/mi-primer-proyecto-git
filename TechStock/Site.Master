@@ -1,0 +1,124 @@
+﻿<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site.master.vb" Inherits="TechStock.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - TechStock</title>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        body{margin:0;padding:0;overflow:hidden;height:100vh;font-family:'Inter',sans-serif}
+        .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+        .app-layout{display:flex;height:100vh;width:100%}
+        .sidebar{width:88px;background:#003441;display:flex;flex-direction:column;transition:width 0.3s ease;overflow:hidden;flex-shrink:0}
+        .sidebar.expanded{width:280px}
+        .sidebar-header{height:96px;display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0}
+        .sidebar-header .logo{font-size:28px;color:#fff;flex-shrink:0}
+        .sidebar-header .brand{color:#fff;font-size:20px;font-weight:700;white-space:nowrap;opacity:0;display:none}
+        .sidebar.expanded .brand{opacity:1;display:inline}
+        .sidebar-nav{flex:1;padding:0 16px;overflow-y:auto}
+        .sidebar-nav .nav-label{padding:8px 16px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.5);display:none}
+        .sidebar.expanded .nav-label{display:block}
+        .sidebar-nav a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;color:rgba(255,255,255,0.8);text-decoration:none;font-weight:500;transition:all 0.2s;margin-bottom:4px}
+        .sidebar-nav a:hover{background:rgba(255,255,255,0.1)}
+        .sidebar-nav a.active{background:rgba(255,255,255,0.2);color:#fff;font-weight:600}
+        .sidebar-nav a .nav-text{white-space:nowrap;opacity:0;display:none}
+        .sidebar.expanded .sidebar-nav a .nav-text{opacity:1;display:inline}
+        .main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f9f9fa}
+        .main-content{flex:1;overflow-y:auto;padding:24px 40px 32px}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:transparent}
+        ::-webkit-scrollbar-thumb{background:#c0c8cb;border-radius:4px}
+        ::-webkit-scrollbar-thumb:hover{background:#70787c}
+        input,select,textarea{max-width:none!important}
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="app-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="appSidebar">
+                <div class="sidebar-header">
+                    <span class="material-symbols-outlined logo" style="font-variation-settings:'FILL' 1">dataset</span>
+                    <span class="brand">TechStock</span>
+                </div>
+                <div class="sidebar-nav">
+                    <p class="nav-label">Menu Principal</p>
+                    <a href="#seccion-formulario" class="active">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        <span class="nav-text">Crear producto</span>
+                    </a>
+                    <a href="#seccion-tabla">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                        <span class="nav-text">Inventario</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-area">
+                <div class="main-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <script type="text/javascript">
+        function toggleSidebar() {
+            var sb = document.getElementById('appSidebar');
+            if (sb) sb.classList.toggle('expanded');
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var links = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+            links.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var targetId = this.getAttribute('href').substring(1);
+                    var target = document.getElementById(targetId);
+                    if (target) {
+                        var mainContent = document.querySelector('.main-content');
+                        if (mainContent) {
+                            var targetTop = target.offsetTop - 20;
+                            mainContent.scrollTo({ top: targetTop, behavior: 'smooth' });
+                        }
+                    }
+                    links.forEach(function(l) { l.classList.remove('active'); });
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
